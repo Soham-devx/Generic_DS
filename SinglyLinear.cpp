@@ -53,7 +53,7 @@ class SinglyLL
 
         void DeleteFirst();
         void DeleteLast();
-        void DeleteAtPos();
+        void DeleteAtPos(int iPos);
 };
 
 //////////////////////////////////////////////////////////
