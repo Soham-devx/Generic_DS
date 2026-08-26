@@ -71,8 +71,10 @@ SinglyLL<T> :: SinglyLL()
 
 //////////////////////////////////////////////////////////
 //
-// Function name : Display.
-// Function : To Display the elements of the Linked List
+// Function name :  Display.
+// Description :    To Display the elements 
+//                  of the Linked List
+// Author :         Soham Vade
 //
 //////////////////////////////////////////////////////////
 
@@ -90,11 +92,12 @@ void SinglyLL<T> :: Display()
     printf(" NULL\n");
     temp = temp->next;
 }
-
 //////////////////////////////////////////////////////////
 //
-// Function name : Count.
-// Function : To Count the elements of the Linked List
+// Function name :  Count
+// Description :    To count the elements 
+//                  of the Linked List
+// Author :         Soham Vade
 //
 //////////////////////////////////////////////////////////
 
@@ -104,12 +107,15 @@ int SinglyLL<T> :: Count()
     return iCount;
 }
 
-//////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////
 //
-// Function name : InsertFirst.
-// Function : To Insert the new element at first position of the Linked List
+// Function name :  InsertFirst
+// Description :    To Insert the elements at first 
+//                  position of the Linked List
+// Input :          Element to Insert
+// Author :         Soham Vade
 //
-//////////////////////////////////////////////////////////////////////////////
+//////////////////////////////////////////////////////////
 
 template <class T>
 void SinglyLL<T> :: InsertFirst(int iNo)
@@ -132,3 +138,133 @@ void SinglyLL<T> :: InsertFirst(int iNo)
 
     iCount++;
 }
+
+//////////////////////////////////////////////////////////
+//
+// Function name :  InsertLast
+// Description :    To Insert the elements at Last 
+//                  position of the Linked List
+// Input :          Element to Insert
+// Author :         Soham Vade
+//
+//////////////////////////////////////////////////////////
+
+template <class T>
+void SinglyLL<T> :: InsertLast(int iNo)
+{
+    struct node * <T> newn = NULL;
+    newn = new struct node<T>;
+    struct node * <T> temp = NULL;
+
+    newn->data = iNo;
+    newn->next = NULL;
+
+    if(first == NULL)
+    {
+        first = newn;
+    }
+    else
+    {
+        temp = first;
+
+        while(temp != NULL)
+        {
+            temp = temp->next;
+        }
+        temp->next = newn;
+    }
+    this->iCount++;
+}
+
+//////////////////////////////////////////////////////////
+//
+// Function name :  InsertAtPos
+// Description :    To Insert the elements at any 
+//                  position of the Linked List
+// Input :          Element to Insert
+// Author :         Soham Vade
+//
+//////////////////////////////////////////////////////////
+
+template <class T>
+void SinglyLL<T> :: InsertAtPos(int iNo, int iPos)
+{
+    int i = 0;
+    struct node * <T> temp = NULL;
+    struct node * <T> newn = NULL;
+
+    if(iPos < 1 || iPos > iCount + 1)
+    {
+        cout<<"Invalid Position\n";
+        return;
+    }
+
+    if(iPos == 1)
+    {
+        InsertFirst(iNo);
+    }
+    else if(iPos == iCount + 1)
+    {
+        InsertLast(iNo);
+    }
+    else
+    {
+        newn = new struct node<T>;
+
+        newn->data = iNo;
+        newn->next = NULL;
+
+        temp = first;
+
+        for(i = 0 ; i < iPos - 1; i++)
+        {
+            temp = temp -> next;
+        }
+        newn->next = temp->next;
+        temp-next = newn;
+
+        iCount++;
+    }
+}
+
+//////////////////////////////////////////////////////////
+//
+// Function name :  DeleteFirst
+// Description :    To delete the first elements
+//                  of the Linked List
+// Author :         Soham Vade
+//
+//////////////////////////////////////////////////////////
+
+template <class T>
+
+void SinglyLL<T> :: DeleteFirst()
+{
+    struct node temp <T> = NULL;
+
+    if(first == NULL)
+    {
+        return;
+    }
+    else if(first.next == NULL)
+    {
+        delete this->first;
+    }
+    else
+    {
+        temp = this->first;
+        this->first = first->next;
+        delete temp;
+    }
+    iCount--;
+}
+
+//////////////////////////////////////////////////////////
+//
+// Function name :  DeleteLast
+// Description :    To delete the last elements
+//                  of the Linked List
+// Author :         Soham Vade
+//
+//////////////////////////////////////////////////////////
+
