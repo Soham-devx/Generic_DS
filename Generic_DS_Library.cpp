@@ -5,6 +5,13 @@
 //
 ///////////////////////////////////////////////////////
 
+
+///////////////////////////////////////////////////////
+//
+// Singly Linear Linked List
+//
+///////////////////////////////////////////////////////
+
 ///////////////////////////////////////////////////////
 //
 // Inclusion of header file.
@@ -15,11 +22,6 @@
 using namespace std;
 #pragma pack(1)
 
-///////////////////////////////////////////////////////
-//
-// Node Declearation
-//
-///////////////////////////////////////////////////////
 
 template <class T>
 struct node
@@ -256,7 +258,7 @@ void SinglyLL<T> :: DeleteFirst()
         this->first = first->next;
         delete temp;
     }
-    iCount--;
+    this->iCount--;
 }
 
 //////////////////////////////////////////////////////////
@@ -267,4 +269,34 @@ void SinglyLL<T> :: DeleteFirst()
 // Author :         Soham Vade
 //
 //////////////////////////////////////////////////////////
+
+template <class T>
+
+void SinglyLL<T> :: DeleteLast()
+{
+    struct node<T> * temp = NULL;
+
+    if(this.first == NULL)
+    {
+        return;
+    }
+    else if(this->first->next == NULL)
+    {
+        delete this->first;
+        this->first = NULL;
+    }
+    else
+    {    
+        temp = this.first;
+        while(temp->next->next != NULL)
+        {
+            temp = temp->next;
+        }
+
+        delete temp->next;
+        temp->next = NULL;
+    }
+    this->Count--;
+}
+
 
