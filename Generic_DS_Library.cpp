@@ -183,7 +183,8 @@ void SinglyLL<T> :: InsertLast(int iNo)
 // Function name :  InsertAtPos
 // Description :    To Insert the elements at any 
 //                  position of the Linked List
-// Input :          Element to Insert
+// Input :          Element to Insert, position where 
+//                  element want to Insert
 // Author :         Soham Vade
 //
 //////////////////////////////////////////////////////////
@@ -299,4 +300,61 @@ void SinglyLL<T> :: DeleteLast()
     this->Count--;
 }
 
+//////////////////////////////////////////////////////////
+//
+// Function name :  DeleteAtPos
+// Description :    To delete the last elements
+//                  of the Linked List
+// Input :          Position of element which user want 
+//                  to delete
+// Author :         Soham Vade
+//
+//////////////////////////////////////////////////////////
 
+
+template <class T>
+
+void SinglyLL<T> :: DeleteAtPos(int iPos)
+{
+    int i = 0;
+    struct node <T> * temp = NULL;
+    struct node <T> * target = NULL;
+
+    if((iPos < 1 ) || (iPos > iCount))
+    {
+        cout<<"Invalid Postion";
+        return;
+    }
+
+    if(iPos == 1)
+    {
+        this->DeleteFirst();
+    }
+    else if(iPos == iCount)
+    {
+        this->DeleteLast();
+    }
+    else
+    {
+        temp = first;
+
+        for(i = 0; i < iPos - 1; i++)
+        {
+            temp = temp->next;
+        }
+
+        target->next = temp->next;
+        temp->next = target->next;
+        delete target;
+
+        this->iCount--;
+    }
+
+}
+
+
+//////////////////////////////////////////////////////////
+//
+//  End of Singly Linear Linked List
+//
+//////////////////////////////////////////////////////////
