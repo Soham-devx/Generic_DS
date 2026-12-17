@@ -40,7 +40,7 @@ template <class T>
 class SinglyLL
 {
     private :
-        struct node<T> first;
+        struct node<T> * first;
         int iCount;
 
     public : 
@@ -49,9 +49,9 @@ class SinglyLL
         void Display();
         int Count();
 
-        void InsertFirst(int iNo);
-        void InsertLast(int iNo);
-        void InsertAtPos(int iNo, int iPos);
+        void InsertFirst(T iNo);
+        void InsertLast(T iNo);
+        void InsertAtPos(T iNo, int iPos);
 
         void DeleteFirst();
         void DeleteLast();
@@ -89,10 +89,11 @@ void SinglyLL<T> :: Display()
     printf("NULL ->");
     while(temp != NULL)
     {
-        printf("| %d | -> ",temp->data);
+        cout<<"| "<<temp->data<<" | -> ";
+        temp = temp->next;
     }
     printf(" NULL\n");
-    temp = temp->next;
+   
 }
 //////////////////////////////////////////////////////////
 //
@@ -120,7 +121,7 @@ int SinglyLL<T> :: Count()
 //////////////////////////////////////////////////////////
 
 template <class T>
-void SinglyLL<T> :: InsertFirst(int iNo)
+void SinglyLL<T> :: InsertFirst(T iNo)
 {
     struct node<T> * newn = NULL;
     newn = new struct node<T>;
@@ -152,11 +153,11 @@ void SinglyLL<T> :: InsertFirst(int iNo)
 //////////////////////////////////////////////////////////
 
 template <class T>
-void SinglyLL<T> :: InsertLast(int iNo)
+void SinglyLL<T> :: InsertLast(T iNo)
 {
-    struct node * <T> newn = NULL;
+    struct node<T>  * newn = NULL;
     newn = new struct node<T>;
-    struct node * <T> temp = NULL;
+    struct node<T>  *  temp = NULL;
 
     newn->data = iNo;
     newn->next = NULL;
@@ -169,7 +170,7 @@ void SinglyLL<T> :: InsertLast(int iNo)
     {
         temp = first;
 
-        while(temp != NULL)
+        while(temp->next != NULL)
         {
             temp = temp->next;
         }
@@ -190,11 +191,11 @@ void SinglyLL<T> :: InsertLast(int iNo)
 //////////////////////////////////////////////////////////
 
 template <class T>
-void SinglyLL<T> :: InsertAtPos(int iNo, int iPos)
+void SinglyLL<T> :: InsertAtPos(T iNo, int iPos)
 {
     int i = 0;
-    struct node * <T> temp = NULL;
-    struct node * <T> newn = NULL;
+    struct node<T> * temp = NULL;
+    struct node<T> * newn = NULL;
 
     if(iPos < 1 || iPos > iCount + 1)
     {
@@ -219,12 +220,12 @@ void SinglyLL<T> :: InsertAtPos(int iNo, int iPos)
 
         temp = first;
 
-        for(i = 0 ; i < iPos - 1; i++)
+        for(i = 1 ; i < iPos - 1; i++)
         {
             temp = temp -> next;
         }
         newn->next = temp->next;
-        temp-next = newn;
+        temp->next = newn;
 
         iCount++;
     }
@@ -243,18 +244,20 @@ template <class T>
 
 void SinglyLL<T> :: DeleteFirst()
 {
-    struct node temp <T> = NULL;
+    
 
     if(first == NULL)
     {
         return;
     }
-    else if(first.next == NULL)
+    else if(first->next == NULL)
     {
         delete this->first;
+        this->first = NULL;
     }
     else
     {
+        struct node<T> * temp = NULL;
         temp = this->first;
         this->first = first->next;
         delete temp;
@@ -277,7 +280,7 @@ void SinglyLL<T> :: DeleteLast()
 {
     struct node<T> * temp = NULL;
 
-    if(this.first == NULL)
+    if(this->first == NULL)
     {
         return;
     }
@@ -288,7 +291,7 @@ void SinglyLL<T> :: DeleteLast()
     }
     else
     {    
-        temp = this.first;
+        temp = this->first;
         while(temp->next->next != NULL)
         {
             temp = temp->next;
@@ -297,7 +300,7 @@ void SinglyLL<T> :: DeleteLast()
         delete temp->next;
         temp->next = NULL;
     }
-    this->Count--;
+    this->iCount--;
 }
 
 //////////////////////////////////////////////////////////
@@ -338,12 +341,12 @@ void SinglyLL<T> :: DeleteAtPos(int iPos)
     {
         temp = first;
 
-        for(i = 0; i < iPos - 1; i++)
+        for(i = 1; i < iPos - 1; i++)
         {
             temp = temp->next;
         }
 
-        target->next = temp->next;
+        target = temp->next;
         temp->next = target->next;
         delete target;
 
@@ -358,3 +361,5 @@ void SinglyLL<T> :: DeleteAtPos(int iPos)
 //  End of Singly Linear Linked List
 //
 //////////////////////////////////////////////////////////
+
+
