@@ -1,0 +1,5 @@
+# Compiled executables
+myexe
+Main
+*.out
+*.o
