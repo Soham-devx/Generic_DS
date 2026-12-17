@@ -17,7 +17,8 @@
 // Inclusion of header file.
 //
 ///////////////////////////////////////////////////////
-
+#ifndef SINGLYLL_HPP
+#define SINGLYLL_HPP
 #include<iostream>
 using namespace std;
 #pragma pack(1)
@@ -49,9 +50,9 @@ class SinglyLL
         void Display();
         int Count();
 
-        void InsertFirst(T iNo);
-        void InsertLast(T iNo);
-        void InsertAtPos(T iNo, int iPos);
+        void InsertFirst(T No);
+        void InsertLast(T No);
+        void InsertAtPos(T No, int iPos);
 
         void DeleteFirst();
         void DeleteLast();
@@ -121,12 +122,12 @@ int SinglyLL<T> :: Count()
 //////////////////////////////////////////////////////////
 
 template <class T>
-void SinglyLL<T> :: InsertFirst(T iNo)
+void SinglyLL<T> :: InsertFirst(T No)
 {
     struct node<T> * newn = NULL;
     newn = new struct node<T>;
 
-    newn->data = iNo;
+    newn->data = No;
     newn->next = NULL;
 
     if(first == NULL)
@@ -153,13 +154,13 @@ void SinglyLL<T> :: InsertFirst(T iNo)
 //////////////////////////////////////////////////////////
 
 template <class T>
-void SinglyLL<T> :: InsertLast(T iNo)
+void SinglyLL<T> :: InsertLast(T No)
 {
     struct node<T>  * newn = NULL;
     newn = new struct node<T>;
     struct node<T>  *  temp = NULL;
 
-    newn->data = iNo;
+    newn->data = No;
     newn->next = NULL;
 
     if(first == NULL)
@@ -191,7 +192,7 @@ void SinglyLL<T> :: InsertLast(T iNo)
 //////////////////////////////////////////////////////////
 
 template <class T>
-void SinglyLL<T> :: InsertAtPos(T iNo, int iPos)
+void SinglyLL<T> :: InsertAtPos(T No, int iPos)
 {
     int i = 0;
     struct node<T> * temp = NULL;
@@ -205,17 +206,17 @@ void SinglyLL<T> :: InsertAtPos(T iNo, int iPos)
 
     if(iPos == 1)
     {
-        InsertFirst(iNo);
+        InsertFirst(No);
     }
     else if(iPos == iCount + 1)
     {
-        InsertLast(iNo);
+        InsertLast(No);
     }
     else
     {
         newn = new struct node<T>;
 
-        newn->data = iNo;
+        newn->data = No;
         newn->next = NULL;
 
         temp = first;
@@ -244,8 +245,6 @@ template <class T>
 
 void SinglyLL<T> :: DeleteFirst()
 {
-    
-
     if(first == NULL)
     {
         return;
@@ -355,6 +354,7 @@ void SinglyLL<T> :: DeleteAtPos(int iPos)
 
 }
 
+#endif
 
 //////////////////////////////////////////////////////////
 //
